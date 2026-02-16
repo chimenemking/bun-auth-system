@@ -1,0 +1,10 @@
+graph TD
+    User((User)) -->|POST /register| Controller[Auth Controller]
+    Controller -->|Hash Password| BunHash[Bun.password.hash]
+    BunHash -->|Store User| DB[(SQLite / JSON)]
+    
+    User -->|POST /login| Controller
+    Controller -->|Fetch User| DB
+    DB -->|Hashed Pass| Controller
+    Controller -->|Verify| BunVerify[Bun.password.verify]
+    BunVerify -->|Success| Token[Issue JWT/Session]

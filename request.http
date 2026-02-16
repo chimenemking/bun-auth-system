@@ -1,0 +1,22 @@
+### 1. REGISTER A NEW USER
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "username": "tester",
+    "password": "password123"
+}
+
+### 2. LOGIN (This will give you the token)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "username": "tester",
+    "password": "password123",
+    "DOB": "1990-01-01"
+}
+
+### 3. GET MY PROFILE (Paste your token after 'Bearer')
+GET http://localhost:3000/auth/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJ0ZXN0ZXIiLCJyb2xlIjoidXNlciIsImV4cCI6MTc3MTI0NDUyOH0.ZpMK1e6ipZ5BWDecNJ3Hz_48V-RLLuwQAQxGhfetUNY
